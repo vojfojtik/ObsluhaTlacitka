@@ -1,39 +1,36 @@
-#include <stdbool.h>
-#include <stm8s.h>
-#include "main.h"
-#include "milis.h"
-//#include "delay.h"
-//#include "uart1.h"
-//#include <stdio.h>
 
+#include "stm8s.h"
+#include "delay.h"
 
-void init(void)
+void main(void)
 {
-    CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);      // taktovani MCU na 16MHz
-    init_milis();
-    //init_uart1();
+    CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);
 
-    GPIOINIT(LED, GPIO_MODE_OUT_PP_LOW_SLOW);
+    GPIO_Init(GPIOE, GPIO_PIN_4, GPIO_MODE_IN_PU_NO_IT);
 
-}
+    GPIO_Init(GPIOC, GPIO_PIN_5, GPIO_MODE_OUT_PP_LOW_FAST);
 
+    GPIO_WriteLow(GPIOC, GPIO_PIN_5);
 
-int main(void)
-{
-  
-    uint32_t time = 0;
+    while (1)
+    {
+        if (GPIO_ReadInputPin(GPIOE, GPIO_PIN_4) == RESET)
+        {
+            delay_ms(20);
 
-    init();
+            if (GPIO_ReadInputPin(GPIOE, GPIO_PIN_4) == RESET)
+            {
+                while (GPIO_ReadInputPin(GPIOE, GPIO_PIN_4) == RESET)
+                {
+                }
 
-    while (1) {
-        if (milis() - time > 333 ) {
-            REVERSE(LED); 
-            time = milis();
-            //printf("%ld\n", time);
+                delay_ms(20);
+
+                if (GPIO_ReadInputPin(GPIOE, GPIO_PIN_4) != RESET)
+                {
+                    GPIO_WriteReverse(GPIOC, GPIO_PIN_5);
+                }
+            }
         }
-        //delay_ms(333);
     }
 }
-
-/*-------------------------------  Assert -----------------------------------*/
-#include "__assert__.h"
