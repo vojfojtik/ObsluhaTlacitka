@@ -7,7 +7,7 @@ na stistknutí uživatelského tlačítka a přepíná stav zelené LED.
 
 ## Schéma zapojení
 
-![schéma zapojení](./docs/schema.png)
+![schéma zapojení](./docs/schema_Tlacitko.png)
 
 ## Popis funkce
 
@@ -17,15 +17,11 @@ na stistknutí uživatelského tlačítka a přepíná stav zelené LED.
 4. Potom ceka, dokud tlacitko nespustime.
 5. Po uvolneni tlacitka se LED prepne - pokud svitila, zhasne, a pokud byla zhasnuta, rozsviti se.
 
-
-## ToDo
-
- ----
-
 ## Zhodnocení
 
 Na tomto projektu jsem se naucil spoustu veci
 zlepsil jsem se v navigovani vskodu a githubu
 
 Svou práci bych ohodnotil chvalitebně, protože jsem nepracoval úplně samostatně
-Diky pomoci jsem ale pochopil vsechno v kodu
+Diky pomoci jsem ale pochopil vetsinu kodu jak funguje
+
